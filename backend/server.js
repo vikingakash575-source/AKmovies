@@ -2,7 +2,6 @@ const express = require("express");
 const mysql = require("mysql2/promise");
 const dotenv = require("dotenv");
 const path = require("path");
-
 dotenv.config();
 
 const app = express();
@@ -15,11 +14,14 @@ app.use(express.static(
 
 const db = mysql.createPool({
     host: process.env.DB_HOST,
+    port: Number(process.env.DB_PORT || 4000),
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME
+    database: process.env.DB_NAME,
+    ssl: {
+        minVersion: "TLSv1.2"
+    }
 });
-
 // Test database
 app.get("/api/test", async (req, res) => {
     try {
