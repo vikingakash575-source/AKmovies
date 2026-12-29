@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AKMOVIES | Watch Movies</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>AKMOVIES</h1>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#movies">Movies</a>
+        <a href="#movies">Explore</a>
+        <a href="mylist.html">MyList</a>
+    </nav>
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Search movies..."
+    >
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h2>Welcome to AKMOVIES</h2>
+
+        <p>
+            Discover your favourite movies.
+            Every story starts here.
+        </p>
+
+        <button onclick="loadMovies()">
+            Explore Now
+        </button>
+    </div>
+</section>
+        <p>
+            Discover amazing movies.
+            Explore adventures, action and more.
+        </p>
+
+        <button onclick="loadMovies()">
+            Explore Now
+        </button>
+
+<section class="movies-section" id="movies">
+
+    <h2>Popular Movies</h2>
+    <div class="categories">
+
+    <button onclick="filterGenre('All')">
+        All
+    </button>
+
+    <button onclick="filterGenre('Action')">
+        Action
+    </button>
+
+    <button onclick="filterGenre('Sci-Fi')">
+        Sci-Fi
+    </button>
+
+    <button onclick="filterGenre('Animation')">
+        Animation
+    </button>
+
+</div>
+
+    <div id="movie-list" class="movie-list">
+        Loading movies...
+    </div>
+
+</section>
+<!-- MOVIE DETAILS POPUP -->
+
+<div id="movieModal" class="modal">
+
+    <div class="modal-content">
+
+        <button class="close-btn"
+                onclick="closeMovieDetails()">
+            &times;
+        </button>
+
+        <img id="modalPoster" src="" alt="Movie poster">
+
+        <h2 id="modalTitle"></h2>
+
+        <p id="modalGenre"></p>
+
+        <p id="modalDescription"></p>
+
+       <button id="watchButton">
+    ▶ Watch Movie
+</button>
+<button id="addToListButton">
+    + Add to My List
+</button>
+    </div>
+
+
+</div>  <!-- Movie Details Popup ends -->
+
+<!-- VIDEO PLAYER POPUP -->
+<div id="videoModal" class="modal">
+
+    <div class="modal-content">
+
+        <button class="close-btn"
+                onclick="closeVideoPlayer()">
+            &times;
+        </button>
+
+        <h2 id="videoTitle">Watch Movie</h2>
+
+        
+        <!-- Normal video player -->
+<video id="moviePlayer"
+       width="100%"
+       controls
+       playsinline>
+</video>
+
+<!-- YouTube and Instagram player -->
+<iframe id="movieFrame"
+        width="100%"
+        height="400"
+        style="display:none; border:0;"
+        allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+        allowfullscreen>
+</iframe>
+        <button id="fullscreenButton"> full screen</button>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

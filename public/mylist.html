@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AKMOVIES - My List</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #141414;
+            color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 25px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #e50914;
+        }
+
+        .back-btn {
+            background: #e50914;
+            color: white;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 5px;
+        }
+
+        #movie-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .movie {
+            background: #252525;
+            padding: 12px;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+
+        .movie:hover {
+            transform: translateY(-5px);
+        }
+
+        .movie img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px;
+            background: #e50914;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #b20710;
+        }
+
+        .empty-message {
+            color: #aaa;
+            text-align: center;
+            padding: 40px;
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>AKMOVIES</h1>
+
+        <a href="index.html" class="back-btn">
+            ← Back to Home
+        </a>
+    </header>
+
+    <h2>My List</h2>
+
+    <p id="movieCount">Loading movies...</p>
+
+    <div id="movie-list">
+        Loading...
+    </div>
+
+    <script src="mylist.js"></script>
+
+</body>
+</html>
